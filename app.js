@@ -2974,21 +2974,30 @@ function buildCustomerDetailHTML(c) {
     h += '  <div class="owned-property-empty">소유 매물이 없습니다</div>';
   } else {
     h += '  <div class="owned-property-list">';
-    owned.forEach(function(p) {
+  owned.forEach(function(p) {
       // ⭐ 매물 상태 태그 생성 (광고중, 종료, 완료 등)
       var statusBadge = '';
       if (p.매물상태) {
-        // '완료'나 '종료'는 회색, '광고중'은 빨간색으로 하이라이트 (원하시는 색상으로 변경 가능)
+        // '완료'나 '종료'는 회색, '광고중'은 빨간색
         var badgeColor = (p.매물상태 === '완료' || p.매물상태 === '종료') ? '#95A5A6' : '#E74C3C';
-        statusBadge = ' <span class="status-tag" style="background:' + badgeColor + '; color:#fff; font-size:10px; padding:2px 5px; border-radius:4px; margin-left:5px; vertical-align:middle;">' + escapeHtml(p.매물상태) + '</span>';
+        statusBadge = '<span class="status-tag" style="background:' + badgeColor + '; color:#fff; font-size:10px; padding:2px 6px; border-radius:4px; display:inline-block; margin-top:4px;">' + escapeHtml(p.매물상태) + '</span>';
       }
 
-      h += '<div class="owned-property-item" data-prop-id="' + escapeHtml(p.매물ID) + '">';
-      h += '  <span class="op-type-tag" style="background:' + p.색상 + '">' + escapeHtml(p.매물유형 || '') + '</span>';
-      h += '  <div class="op-info">';
-      h += '    <div class="op-name">' + escapeHtml(p.매물명 || '') + statusBadge + '</div>'; // 👈 여기에 statusBadge 추가됨
-      h += '    <div class="op-meta">' + escapeHtml(p.거래유형 || '') + ' · ' + formatPrice(p) + '</div>';
+      // 카드 전체 레이아웃 (flex로 좌우 배치)
+      h += '<div class="owned-property-item" data-prop-id="' + escapeHtml(p.매물ID) + '" style="display:flex; align-items:flex-start; gap:10px;">';
+      
+      // 👈 왼쪽 영역: 매물유형 태그 + 상태 태그를 세로로 배치
+      h += '  <div class="op-left" style="display:flex; flex-direction:column; align-items:flex-start; min-width:50px;">';
+      h += '    <span class="op-type-tag" style="background:' + p.색상 + '">' + escapeHtml(p.매물유형 || '') + '</span>';
+      h += '    ' + statusBadge; // 👈 매물유형 밑에 상태 태그 표시
       h += '  </div>';
+
+      // 👈 오른쪽 영역: 매물명 + 가격 정보 (매물명이 길면 줄바꿈됨)
+      h += '  <div class="op-info" style="flex:1; min-width:0;">';
+      h += '    <div class="op-name" style="white-space:normal; word-break:keep-all; line-height:1.4; font-weight:600; font-size:14px; margin-bottom:4px;">' + escapeHtml(p.매물명 || '') + '</div>';
+      h += '    <div class="op-meta" style="color:#666; font-size:12px;">' + escapeHtml(p.거래유형 || '') + ' · ' + formatPrice(p) + '</div>';
+      h += '  </div>';
+      
       h += '</div>';
     });
     h += '  </div>';
