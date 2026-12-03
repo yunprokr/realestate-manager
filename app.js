@@ -460,12 +460,13 @@ function renderList() {
     var priceText = formatPrice(p);
 
     html += '<div class="listing-card ' + (selectedId === p.매물ID ? 'active' : '') + '" data-id="' + escapeHtml(p.매물ID) + '">';
-    html += '  <div class="row-1">';
+    html += '  <div class="row-1" style="margin-bottom: 8px;">'; // 👈 태그 영역과 제목 사이의 간격 확보
     html += '    <span class="type-tag" style="background:' + p.색상 + '">' + escapeHtml(p.매물유형 || '기타') + '</span>';
     if (p.매물유형상세) html += '    <span class="type-detail-tag">' + escapeHtml(p.매물유형상세) + '</span>';
     if (p.매물상태) html += '<span class="status-tag">' + escapeHtml(p.매물상태) + '</span>';
     html += '  </div>';
-    html += '  <div class="title">' + escapeHtml(p.매물명 || '이름없음') + '</div>';
+    // 👇 제목이 무조건 아래로 내려가고, 최대 2줄까지 보이도록 인라인 스타일 추가
+    html += '  <div class="title" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.4; font-weight: 600; font-size: 15px; color: #222; margin-bottom: 8px;">' + escapeHtml(p.매물명 || '이름없음') + '</div>';
     html += '  <div class="price-row">';
     html += '    <span class="trade">' + escapeHtml(p.거래유형 || '') + '</span>';
     html += '    <span class="price">' + priceText + '</span>';
