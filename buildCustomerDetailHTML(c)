@@ -320,7 +320,15 @@ function bindFilters() {
       renderList(); renderMarkers();
     });
   }
-  
+
+  var petEl = document.getElementById('filterPet');
+  if (petEl) {
+    petEl.addEventListener('change', function() {
+      currentMarkerMode = null;
+      renderList(); renderMarkers();
+    });
+  }
+    
   ['priceMin', 'priceMax'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', debounce(function() {
       currentMarkerMode = null;   // ⭐
@@ -364,6 +372,9 @@ function getFilteredProperties() {
   var maxP = parseFloat(document.getElementById('priceMax').value) || Infinity;
   var keyword = document.getElementById('searchInput').value.trim().toLowerCase();
 
+  var petEl = document.getElementById('filterPet');
+  var petFilter = petEl ? petEl.value : '';
+  
   return allProperties.filter(function(p) {
     if (type && p.매물유형 !== type) return false;
     if (typeDetail && p.매물유형상세 !== typeDetail) return false;
@@ -380,6 +391,12 @@ function getFilteredProperties() {
       if (p.매물상태 === '완료' || p.매물상태 === '종료') return false;
     }
 
+    if (petFilter) {
+      var isPet = String(p.반려동물 || '').trim().toUpperCase();
+      if (petFilter === 'O' && isPet !== 'O' && isPet !== '가능' && isPet !== 'Y') return false;
+      if (petFilter === 'X' && isPet !== 'X' && isPet !== '불가' && isPet !== 'N') return false;
+    }
+    
     if (minP > 0 || maxP < Infinity) {
       var price = getRepresentativePrice(p);
       if (price !== null) {
